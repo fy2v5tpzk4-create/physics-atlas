@@ -1,0 +1,69 @@
+name: Physics Atlas checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - name: Type check and code style
+        run: |
+          npx tsc --noEmit
+          npm run lint
+      - name: Unit, integration and science tests
+        run: npm test
+      - name: Verify generated catalogues, third-party notices and font
+        run: |
+          npm run catalog
+          git diff --exit-code -- docs/content.md docs/inventory.md
+          npm run build
+          node .github/check-notices.mjs
+          python3 scripts/preflight.py --dist
+      - name: Build local archives and verify their contents
+        run: |
+          python3 scripts/package.py
+          python3 scripts/rebuild.py --offline
+          unzip -q physics-atlas-*-offline.zip -d "$RUNNER_TEMP/atlas-bundle"
+      - name: Test offline ZIP after browser restart, and HTTPS cache integrity
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/content-start.mjs "$RUNNER_TEMP/atlas-bundle"
+          node tests/https.mjs
+          node scripts/local-checks.mjs records storage builder-panel
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          ALL_BROWSERS: "1"
+        run: npm run e2e -- --project=${{ matrix.engine }} --workers=2 --reporter=line

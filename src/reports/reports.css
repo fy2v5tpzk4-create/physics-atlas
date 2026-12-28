@@ -1,0 +1,60 @@
+.lab-reports {
+  border-top: 1px solid var(--line);
+}
+.results .lab-reports summary {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 44px;
+}
+.lab-reports summary svg {
+  vertical-align: text-bottom;
+}
+.lab-reports .report-form {
+  display: grid;
+  gap: 14px;
+}
+.lab-reports p {
+  margin: 0;
+  color: var(--muted);
+}
+.report-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+}
+.report-fields textarea {
+  font-size: max(16px, 1em);
+  resize: vertical;
+}
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.report-actions button {
+  min-height: 44px;
+}
+.report-actions strong {
+  margin-right: auto;
+}
+.lab-reports dialog {
+  width: min(96%, 900px);
+  height: 92dvh;
+  max-height: 92dvh;
+  padding: 12px;
+}
+.lab-reports dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lab-reports iframe {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}

@@ -1,0 +1,527 @@
+.work {
+  width: min(1380px, 94%);
+  padding-bottom: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.row,
+.work h3,
+.hint,
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labtop {
+  padding: 22px 0;
+}
+.labtop h2 {
+  margin-right: auto;
+}
+.labcode {
+  color: var(--muted);
+  margin-right: 8px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(225px, 21%) minmax(0, 1fr) minmax(213px, 19%);
+  gap: 16px;
+  align-items: start;
+}
+.work .panel {
+  padding: 20px;
+}
+.work h3 {
+  font-size: 1.1em;
+  margin-bottom: 16px;
+}
+.work h3 svg {
+  color: var(--accent);
+}
+.work h3 button {
+  min-height: 0;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.81em;
+}
+.field {
+  margin: 13px 0;
+  font-size: 0.94em;
+}
+.field .row {
+  justify-content: space-between;
+  gap: 2px;
+}
+.field label {
+  color: var(--muted);
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+.field input[type="number"] {
+  width: 61px;
+  text-align: center;
+  padding: 5px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  margin-right: 5px;
+  appearance: textfield;
+}
+.field input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.field input[type="range"] {
+  width: 100%;
+  margin: 4px 0 0;
+  height: 20px;
+}
+.work small,
+.hint,
+.numbers,
+.work summary {
+  color: var(--muted);
+}
+.work .simulation {
+  padding: 0;
+  overflow: hidden;
+}
+.stage {
+  background: var(--bg);
+  padding: 10px;
+}
+.timer {
+  font-size: 1.12em;
+  font-weight: 600;
+  background: var(--card);
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  width: fit-content;
+}
+.apparatus {
+  aspect-ratio: 660/390;
+  margin: auto;
+  max-width: 800px;
+}
+.hint {
+  justify-content: center;
+  font-size: 0.93em;
+  margin: 10px auto;
+}
+.controls {
+  justify-content: center;
+  padding: 16px 4px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+.controls .primary {
+  min-width: 108px;
+}
+.numbers > div {
+  font-size: 0.92em;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.numbers strong {
+  font-size: 1.42em;
+  color: var(--ink);
+  font-weight: 600;
+}
+.readings > button {
+  width: 100%;
+  background: var(--soft);
+  color: var(--accent);
+  margin-top: 10px;
+}
+.results {
+  margin-top: 16px;
+}
+.analysisbar {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.analysisbar button:first-child,
+.analysisbar button:nth-child(2) {
+  border: none;
+}
+.analysisbar button:nth-child(2) {
+  margin-right: auto;
+}
+.analysisbar [aria-pressed="true"],
+.guide b {
+  background: var(--soft);
+  color: var(--accent);
+}
+.results details {
+  margin: 15px 0;
+}
+.results summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.table {
+  max-height: 330px;
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  text-align: right;
+}
+td,
+th {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+th {
+  background: var(--bg);
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-top: 6px;
+  background: var(--bg);
+  padding: 12px;
+}
+.guide {
+  width: min(580px, 95%);
+  max-height: 80dvh;
+  padding-top: 0;
+}
+.guide .head {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  padding: 15px 0;
+}
+.guide h3,
+.guide p {
+  margin: 8px 0;
+}
+.guide b {
+  display: block;
+  padding: 10px;
+  border-radius: 7px;
+}
+.guide li {
+  margin-bottom: 10px;
+}
+.notice:not(:empty) {
+  position: fixed;
+  bottom: 20px;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--card);
+  z-index: 5;
+}
+.work [role="alert"] {
+  padding: 9px;
+  color: #79380c;
+  background: #fff2d5;
+}
+@media (max-width: 1040px) {
+  .bench {
+    grid-template-columns: 230px 1fr;
+  }
+  .readings {
+    grid-column: 1/-1;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 4px;
+  }
+  .work .panel:not(.simulation) {
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .bench {
+    display: flex;
+    flex-direction: column;
+  }
+  .bench > section {
+    width: 100%;
+  }
+  .simulation {
+    order: -1;
+  }
+  .labtop {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .labcode {
+    display: none;
+  }
+  .labtop h2 {
+    font-size: 1.25em;
+  }
+  .labtop button:not(.plain),
+  .analysisbar button,
+  .analysisbar select,
+  .controls button,
+  .controls select {
+    padding: 6px 9px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls .primary {
+    min-width: 90px;
+  }
+  .labtop .lucide {
+    display: none;
+  }
+  .back .lucide {
+    display: block;
+  }
+  .field input[type="range"] {
+    height: 29px;
+  }
+  .apparatus {
+    min-width: 0;
+  }
+  .stage {
+    overflow: auto;
+  }
+  .hint {
+    font-size: 0.85em;
+  }
+  .work {
+    width: 96%;
+  }
+}
+@media print {
+  header,
+  .labtop button,
+  .controls,
+  .analysisbar button,
+  .chart-buttons,
+  .readings button,
+  .params input[type="range"] {
+    display: none;
+  }
+  .work {
+    width: 100%;
+  }
+  .bench {
+    display: block;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+}
+
+.work .step {
+  padding: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.step span {
+  flex: 1;
+  min-width: 150px;
+}
+.step b {
+  color: var(--accent);
+}
+.step button {
+  padding: 6px 10px;
+}
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.timer {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.guide .noise,
+.plotHelp {
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.numbers strong {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1041px) {
+  .numbers.dense > div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 0.9em;
+  }
+  .dense > div > span {
+    white-space: nowrap;
+  }
+  .dense strong {
+    font-size: 1.12em;
+  }
+}
+@media (max-width: 1040px) {
+  .numbers {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  }
+}
+.field input[type="number"] {
+  width: 70px;
+}
+input[type="range"] {
+  touch-action: pan-y;
+  cursor: pointer;
+}
+svg [role="slider"]:focus-visible,
+svg [role="switch"]:focus-visible {
+  outline: 3px solid var(--accent);
+}
+@media (pointer: coarse) {
+  .field input[type="range"] {
+    height: 32px;
+  }
+  .field input[type="number"] {
+    min-height: 37px;
+  }
+  .field input[type="checkbox"] {
+    width: 27px;
+    height: 27px;
+  }
+}
+.group {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+.group select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.group small {
+  display: block;
+  padding: 6px 0;
+}
+.field .row > span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 460px) {
+  .labtop .back .lucide {
+    width: 1.2em;
+  }
+  .field input[type="number"] {
+    font-size: 16px;
+    min-width: 86px;
+  }
+  .controls select {
+    max-width: 80px;
+  }
+  .work .step span {
+    min-width: 105px;
+  }
+}
+.stageHead .magnify {
+  padding: 7px;
+  min-height: 36px;
+  width: 38px;
+  margin-left: auto;
+}
+.bench.wide {
+  grid-template-columns: 1fr 1fr;
+}
+.wide .simulation {
+  grid-column: 1/-1;
+  order: -1;
+}
+.wide .readings {
+  grid-column: auto;
+}
+.wide .sceneWindow {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.wide .apparatus {
+  min-width: 660px;
+  max-width: 1000px;
+}
+.wide .numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+  gap: 8px;
+}
+.wide .dense > div {
+  display: block;
+}
+@media (max-width: 760px) {
+  .bench.wide .stageHead {
+    position: sticky;
+    left: 0;
+  }
+}
+/* Give the circuit touch targets the full available width on portrait tablets. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  [data-bench="builder"] .bench:not(.wide) {
+    grid-template-columns: minmax(250px, 38%) minmax(0, 1fr);
+  }
+  [data-bench="builder"] .bench:not(.wide) .simulation {
+    order: -1;
+    grid-column: 1/-1;
+  }
+  [data-bench="builder"] .bench:not(.wide) .readings {
+    grid-column: auto;
+  }
+}
+@media (pointer: coarse) {
+  .controls button,
+  .work .magnify,
+  .labtop .back,
+  .work h3 button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  .labtop .back,
+  .work .magnify {
+    min-width: 44px;
+  }
+  .work .params h3 {
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+.labtop,
+.assignment .row {
+  flex-wrap: wrap;
+}
+.assignment {
+  padding: 20px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.assignment p,
+.assignment span {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.assignment .row span {
+  flex: 1 1 270px;
+}
+.assignment .row {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 10px;
+}

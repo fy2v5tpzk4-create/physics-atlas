@@ -1,0 +1,36 @@
+.picture.energy,
+.picture.projectile,
+.picture.heat {
+  --tint: #ffeedb;
+}
+.picture.newton,
+.picture.gas,
+.picture.doppler {
+  --tint: #e2edff;
+}
+.picture.hydraulic,
+.picture.cooling,
+.picture.wave {
+  --tint: #d8f6f8;
+}
+.picture.tir,
+.picture.phase,
+.picture.diffraction {
+  --tint: #e4f3ff;
+}
+.picture.builder,
+.picture.rc,
+.picture.standing {
+  --tint: #e1f6ed;
+}
+.picture.power,
+.picture.induction {
+  --tint: #fff3cf;
+}
+.picture.magnet,
+.picture.interference {
+  --tint: #ede9ff;
+}
+.picture.conduction {
+  --tint: #fce7df;
+}

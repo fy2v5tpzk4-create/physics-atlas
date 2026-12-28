@@ -1,0 +1,30 @@
+.picture.incline {
+  --tint: #faede0;
+}
+.picture.collision {
+  --tint: #e2edff;
+}
+.picture.series {
+  --tint: #e2f6ed;
+}
+.picture.parallel {
+  --tint: #fff0d7;
+}
+.picture.reflection {
+  --tint: #f3e9ff;
+}
+.picture.refraction {
+  --tint: #e2f5fc;
+}
+.picture.lens {
+  --tint: #e9edff;
+}
+.picture.density {
+  --tint: #e4f5f0;
+}
+.picture.pressure {
+  --tint: #e4f0ff;
+}
+.picture.buoyancy {
+  --tint: #d8f6fa;
+}

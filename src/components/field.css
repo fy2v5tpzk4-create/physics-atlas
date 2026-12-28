@@ -1,0 +1,97 @@
+.field .row.field-switch {
+  cursor: pointer;
+  color: inherit;
+  min-height: 44px;
+  white-space: normal;
+  font-size: inherit;
+}
+.field .row.field-switch input {
+  flex: none;
+  cursor: pointer;
+}
+.field .field-adjust {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  gap: 5px;
+  margin: 2px -5px 0;
+}
+.field-adjust button {
+  padding: 0;
+  min-height: 32px;
+  color: var(--accent);
+  border: none;
+  background: transparent;
+  touch-action: manipulation;
+}
+.field-adjust button[aria-disabled="true"] {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+.field-adjust button:active:not([aria-disabled="true"]) {
+  background: var(--soft);
+}
+.field .field-adjust input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left center no-repeat,
+    linear-gradient(var(--line), var(--line)) left center / 100% 5px no-repeat;
+  touch-action: pan-y pinch-zoom;
+}
+.field-adjust input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--card);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #1a427c55;
+}
+.field-adjust input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--card);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #1a427c55;
+}
+.field .field-limits {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.field .field-limits:not(.field-error) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.field .field-error {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #79380c;
+  background: #fff2d5;
+}
+@media (any-pointer: coarse) {
+  .field .field-adjust {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 2px;
+    margin-inline: -9px;
+  }
+  .field .field-adjust button,
+  .field .field-adjust input[type="range"] {
+    height: 44px;
+  }
+  .field .row input[type="number"] {
+    font-size: max(16px, 1em);
+    min-height: 40px;
+  }
+}

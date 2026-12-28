@@ -1,0 +1,31 @@
+{
+  "name": "physics-atlas",
+  "private": true,
+  "version": "1.1.0-rc.1",
+  "type": "module",
+  "scripts": {
+    "catalog": "node --experimental-transform-types scripts/inventory.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build && node offline.js",
+    "test": "vitest run",
+    "lint": "prettier --check src tests",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,242 @@
+.work .lesson {
+  margin-bottom: 16px;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.trail,
+.trail span,
+.trail li,
+.trail ol,
+.lesson-actions,
+.circuits,
+.compare {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trail {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 20px;
+  justify-content: space-between;
+}
+.trail span,
+.trail button,
+.trail [aria-current] {
+  font-weight: 600;
+  color: var(--accent);
+}
+.trail ol {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+  gap: 22px;
+}
+.trail li {
+  gap: 6px;
+}
+.trail b {
+  border-radius: 50%;
+  background: var(--bg);
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+}
+.trail .past b {
+  background: #d4f6e8;
+  color: #076850;
+}
+.trail [aria-current] b {
+  background: #235fe1;
+  color: white;
+}
+.prompt,
+.recap {
+  padding: 18px 22px;
+}
+.predict {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
+  padding: 4%;
+  align-items: center;
+}
+.predict .picture {
+  border-radius: 18px;
+}
+.prompt p {
+  font-weight: 550;
+  font-size: 1.11em;
+  max-width: 88ch;
+}
+.predict p {
+  font-size: 1.35em;
+  margin-bottom: 24px;
+}
+.lesson-actions {
+  margin-top: 15px;
+}
+.continue {
+  margin-left: auto;
+}
+.lessonHint {
+  margin-top: 12px;
+  border-radius: 8px;
+}
+.lesson blockquote,
+.recap p {
+  margin: 12px 0;
+  padding: 10px 15px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lesson textarea {
+  font-size: 16px;
+  resize: vertical;
+}
+.circuits {
+  margin: 0 0 12px;
+  gap: 5px;
+}
+.circuits button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.compare {
+  padding: 10px 14px;
+  background: var(--soft);
+  border-radius: 8px;
+  justify-content: space-around;
+  margin-bottom: 8px;
+}
+.lesson-lab .readings > button {
+  background: #245fe9;
+  color: white;
+}
+.lesson-lab .results {
+  scroll-margin: 14px;
+}
+.lesson-lab .results > .return {
+  margin: 12px auto 0;
+}
+.lesson-lab .field-limits:not(.field-error) {
+  position: static;
+  clip-path: none;
+  white-space: normal;
+  width: auto;
+  height: auto;
+}
+.lesson-lab .params .field {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 10px;
+}
+.lesson-lab .params .field-adjust input {
+  background-color: transparent;
+}
+.lesson-lab .params dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 6px;
+  color: var(--muted);
+}
+.lesson-lab .params dd {
+  margin: 0;
+  text-align: right;
+}
+@media (max-width: 1050px) {
+  .trail ol {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .lesson-lab .bench:not(.wide) {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .trail {
+    padding: 6px 12px;
+  }
+  .trail ol {
+    font-size: 0.91em;
+    gap: 6px;
+  }
+  .trail li {
+    gap: 3px;
+  }
+  .trail li:not([aria-current]) {
+    font-size: 0;
+  }
+  .trail li b {
+    font-size: 13px;
+  }
+  .prompt,
+  .recap {
+    padding: 14px;
+  }
+  .predict {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 18px;
+  }
+  .predict .picture {
+    width: min(280px, 100%);
+  }
+  .predict p {
+    font-size: 1.17em;
+    margin-bottom: 14px;
+  }
+  .lesson-actions {
+    gap: 6px;
+  }
+  .lesson-actions button {
+    padding: 6px 9px;
+  }
+  .lesson-lab .bench:not(.wide) .params {
+    order: -2;
+  }
+  .lesson-lab .params dl {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    margin: 6px 0;
+  }
+  .lesson-lab .params dd {
+    margin-right: 7px;
+  }
+  .labtop .back {
+    width: 38px;
+  }
+  .lesson-lab .lesson-actions .continue {
+    margin-left: 0;
+  }
+}
+.lesson-lab .readings > button.return {
+  background: transparent;
+  color: var(--accent);
+}
+.review {
+  margin-bottom: 16px;
+  max-height: 200px;
+}
+.review th {
+  position: sticky;
+  top: 0;
+}
+.lesson-lab .readings .numbers {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+.work .notice:not(:empty) {
+  text-align: center;
+  max-width: min(92vw, 500px);
+  width: max-content;
+  bottom: max(env(safe-area-inset-bottom), 18px);
+}

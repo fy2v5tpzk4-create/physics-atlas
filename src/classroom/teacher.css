@@ -1,0 +1,183 @@
+.ct-teacher,
+.ct-teacher section,
+.ct-teacher dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.ct-teacher section,
+.ct-teacher dialog {
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.ct-teacher .ct-layout,
+.ct-teacher .ct-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ct-teacher .ct-pair {
+  align-items: end;
+}
+.ct-teacher .ct-header,
+.ct-teacher .ct-lock-head,
+.ct-teacher .ct-actions,
+.ct-teacher .ct-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.ct-teacher .ct-header,
+.ct-teacher .ct-lock-head {
+  justify-content: space-between;
+}
+.ct-teacher h2,
+.ct-teacher h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ct-teacher h2 {
+  font-size: 1.4em;
+}
+.ct-teacher h3 {
+  font-size: 1.12em;
+}
+.ct-teacher h3 svg {
+  color: var(--accent);
+}
+.ct-teacher small {
+  display: block;
+  font-size: 0.91em;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ct-teacher label {
+  display: block;
+  font-weight: 550;
+  min-width: 0;
+}
+.ct-teacher :is(select, textarea, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 400;
+  font-size: max(16px, 1em);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  line-height: 1.5;
+}
+.ct-teacher label :is(select, textarea, input:not([type="checkbox"])) {
+  margin-top: 6px;
+}
+.ct-teacher textarea {
+  resize: vertical;
+}
+.ct-teacher textarea:focus-visible {
+  outline: 3px solid #578cff;
+  outline-offset: 2px;
+}
+.ct-teacher :is(button, select, input:not([type="checkbox"])) {
+  min-height: 44px;
+}
+.ct-teacher .ct-settings {
+  max-height: 350px;
+  overflow: auto;
+  padding: 4px;
+}
+.ct-teacher .ct-param {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(84px, 0.76fr) auto;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.ct-teacher .ct-lock {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
+  cursor: pointer;
+}
+.ct-teacher .ct-lock input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.ct-teacher .ct-checks span {
+  padding: 6px 12px;
+  color: var(--accent);
+  background: var(--soft);
+  font-variant-numeric: tabular-nums;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.ct-teacher .ct-export {
+  display: flex;
+  max-width: 100%;
+}
+.ct-teacher .ct-export button:first-child {
+  border-radius: 9px 0 0 9px;
+}
+.ct-teacher .ct-export button:last-child {
+  border-radius: 0 9px 9px 0;
+  margin-left: -1px;
+  min-width: 44px;
+}
+.ct-teacher [role="alert"] {
+  padding: 12px;
+  color: var(--ink);
+  border-left: 4px solid #db803a;
+  background: var(--card);
+}
+.ct-teacher dialog {
+  width: min(96%, 870px);
+  height: 90vh;
+  height: 90dvh;
+}
+.ct-teacher dialog::backdrop {
+  background: #0a1128a3;
+}
+.ct-teacher dialog iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: white;
+  border: 1px solid var(--line);
+}
+@media (max-width: 840px) {
+  .ct-teacher .ct-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .ct-teacher .ct-param {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .ct-teacher .ct-param > div {
+    grid-column: 1/-1;
+  }
+  .ct-teacher .ct-param small {
+    display: inline;
+    margin-left: 8px;
+  }
+  .ct-teacher .ct-actions > * {
+    width: 100%;
+  }
+  .ct-teacher .ct-export button:first-child {
+    flex: auto;
+  }
+}

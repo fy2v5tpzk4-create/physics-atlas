@@ -1,0 +1,226 @@
+.editor {
+  padding-bottom: 48px;
+  overflow-wrap: anywhere;
+}
+.editor h1 {
+  font-size: 1.6em;
+  margin: 0 auto 0 0;
+}
+.editor .ed-toolbar,
+.editor .ed-top,
+.editor h2,
+.editor .ed-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editor .ed-toolbar,
+.editor .ed-top {
+  flex-wrap: wrap;
+}
+.editor > .ed-toolbar {
+  margin: 18px 0;
+}
+.editor .ed-top {
+  justify-content: space-between;
+}
+.editor .ed-jump {
+  display: none;
+}
+.editor h2 {
+  font-size: 1.2em;
+}
+.editor h2 svg,
+.editor .ed-field label:has(input[type="checkbox"]),
+.editor summary,
+.editor .ed-top button {
+  color: var(--accent);
+}
+.editor h3 {
+  margin: 20px 0 0;
+}
+.editor p,
+.editor li,
+.editor small {
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+.editor p,
+.editor small {
+  display: block;
+  margin: 10px 0;
+}
+.editor li + li {
+  margin-top: 9px;
+}
+.editor ol {
+  padding-left: 24px;
+}
+.ed-layout,
+.ed-stack,
+.ed-line {
+  display: grid;
+  gap: 18px;
+}
+.editor label,
+.editor .ed-stack {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ed-layout {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: start;
+}
+.editor .panel {
+  padding: 22px;
+}
+.ed-preview {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  scroll-margin: 14px;
+}
+.ed-preview .ed-toolbar {
+  margin-top: 18px;
+}
+.ed-preview .ed-range {
+  background: var(--soft);
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+.ed-preview .ed-range p:last-child {
+  margin: 0;
+}
+.ed-preview .ed-top span {
+  color: var(--accent);
+  font-weight: 650;
+}
+.editor .ed-step {
+  align-items: flex-start;
+}
+.editor .ed-step button {
+  margin-top: 39px;
+  padding: 8px;
+}
+.editor .ed-step label {
+  flex: 1;
+}
+.editor .ed-step + button {
+  margin-top: 10px;
+}
+.ed-field,
+.editor .rules {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.ed-line {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ed-line.rules {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: 0;
+}
+.ed-line.slot {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+}
+.editor label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+}
+.editor .panel > label,
+.editor .ed-step label {
+  margin-top: 14px;
+}
+.editor button,
+.editor input:not([type="checkbox"]),
+.editor select {
+  min-height: 44px;
+  min-width: 44px;
+}
+.editor input:not([type="checkbox"]),
+.editor select,
+.editor textarea {
+  font-size: 16px;
+  color: var(--ink);
+  padding: 8px 10px;
+  font-weight: 400;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+}
+.editor textarea {
+  resize: vertical;
+  min-height: 66px;
+}
+.ed-field label {
+  color: var(--muted);
+  font-size: 0.96em;
+}
+.ed-field .ed-top label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ed-field small {
+  margin: 0 0 6px;
+}
+.editor .ed-warning {
+  background: #fff2d5;
+  color: #713705;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+.editor .ed-circuit summary {
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+}
+.editor :is(summary, textarea):focus-visible {
+  outline: 3px solid #578cff;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .editor .ed-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor .ed-preview {
+    position: static;
+    max-height: none;
+  }
+  .editor .ed-jump {
+    display: flex;
+  }
+  .editor .panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .editor > .ed-toolbar h1 {
+    width: calc(100% - 58px);
+  }
+  .ed-line.slot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-line.slot label:first-child {
+    grid-column: 1/-1;
+  }
+  .editor .ed-toolbar button {
+    padding: 7px 9px;
+  }
+  .editor .ed-line {
+    gap: 6px;
+  }
+  .editor .panel {
+    padding: 12px;
+  }
+}

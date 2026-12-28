@@ -1,0 +1,435 @@
+.classroom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+  margin-bottom: 42px;
+}
+.room-row,
+.room-tabs,
+.room-choices button,
+.room-variable,
+.room-card h2,
+.room-picker,
+.room-cell,
+.room-plot > .room-row label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.room-title {
+  justify-content: space-between;
+}
+.room-title h1,
+.room-card h2 {
+  margin: 0;
+  letter-spacing: -0.025em;
+  font-size: 1.22em;
+  color: var(--ink);
+}
+.room-title h1 {
+  font-size: 1.92em;
+}
+.room-tabs {
+  border-radius: 12px;
+  background: var(--line);
+  padding: 4px;
+  gap: 2px;
+}
+.room-tabs button {
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  color: var(--muted);
+}
+.room-tabs button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: 0 1px 4px #001b4f15;
+}
+.room-choices,
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.room-choices button {
+  padding: 17px;
+  font-size: 1.1em;
+  font-weight: 600;
+  justify-content: flex-start;
+  border-radius: 15px;
+  min-width: 0;
+  line-height: 1.4;
+}
+.room-choices button svg {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 10px;
+}
+.room-choices [aria-pressed="true"],
+.room-picker-row [aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.room-choices [aria-pressed="true"] svg {
+  background: var(--card);
+}
+.room-choices small,
+.room-push {
+  margin-left: auto;
+}
+.room-choices small {
+  font-weight: 500;
+}
+.room-picker-row {
+  gap: 10px;
+}
+.room-picker {
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 600;
+}
+.room-picker select {
+  width: min(245px, 100%);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.room-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.room-work {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+}
+.room-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--card);
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  padding: clamp(14px, 1.7vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 3px 10px #26427203;
+}
+.room-card small,
+.room-note,
+.room-card details p,
+.room-choices small {
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.room-card summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.room-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.room-note strong,
+.room-variable strong {
+  color: var(--ink);
+  font-weight: 620;
+  font-size: 1.04em;
+}
+.room-note textarea,
+.room-card input:not([type="checkbox"]) {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-height: 40px;
+  border-radius: 9px;
+  min-width: 0;
+}
+.room-note textarea {
+  margin-top: auto;
+  width: 100%;
+  resize: vertical;
+  font-size: 1rem;
+}
+.room-variable {
+  flex: 1 1 200px;
+  gap: 8px;
+  min-width: 0;
+}
+.room-variable select {
+  flex: 1;
+  min-width: 120px;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.room-variable span {
+  color: var(--accent);
+  font-weight: 570;
+}
+.room-variable input {
+  width: 6em;
+  flex: 1;
+}
+.room-variable input:last-child {
+  flex: 0 1 90px;
+}
+.room-vars {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.room-inbox {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.room-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 550;
+  font-size: 0.94em;
+  color: var(--muted);
+  flex: 1;
+  min-width: 88px;
+}
+.room-options input,
+.room-options select {
+  width: 100%;
+  font-size: 1rem;
+  padding: 6px 9px;
+}
+.room-options label:last-child {
+  flex: 1.4;
+}
+.room-scroll {
+  width: 100%;
+  overflow: auto;
+  max-height: 480px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+.room-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.89em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.room-table td,
+.room-table th {
+  text-align: center;
+  padding: 5px 3px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.room-table th {
+  padding: 9px 6px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.room-table thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  max-width: 145px;
+  white-space: normal;
+}
+.room-table td[data-mean] {
+  color: var(--accent);
+  font-weight: 650;
+}
+.room-cell {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.room-table input:not([type="checkbox"]) {
+  width: 4.55em;
+  min-width: 57px;
+  text-align: center;
+  padding: 3px;
+  font-size: 1.06em;
+  background: var(--card);
+}
+.room-table input[readonly] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.room-table input[aria-invalid="true"] {
+  border-color: #cf4f24;
+}
+.room-cell button {
+  padding: 0;
+  border: none;
+  color: var(--muted);
+  min-width: 32px;
+}
+.room-cell button[aria-pressed="true"] {
+  color: #c44821;
+  background: #fff0e4;
+}
+.room-cell button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.room-cell .flagged {
+  text-decoration: line-through 2px #c44821;
+}
+.room-plot > .room-row label {
+  cursor: pointer;
+  gap: 6px;
+  min-height: 40px;
+}
+.room-plot input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.room-plot .chart-buttons button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.room-plot .chart-stat {
+  overflow-wrap: anywhere;
+}
+.classroom [role="alert"] {
+  border-left: 3px solid #d08c29;
+  padding: 9px 12px;
+  margin: 0;
+  background: var(--bg);
+}
+@media (max-width: 1150px) {
+  .classroom {
+    width: 95%;
+  }
+  .room-card {
+    padding: 14px;
+  }
+  .room-choices small {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .room-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-choices button {
+    padding: 12px;
+  }
+  .room-table input:not([type="checkbox"]) {
+    width: 100%;
+    min-width: 78px;
+    font-size: 16px;
+  }
+  .room-cell button {
+    min-width: 40px;
+  }
+  .room-table td {
+    padding: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .classroom {
+    width: 94%;
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-title h1 {
+    font-size: 1.46em;
+  }
+  .room-title {
+    gap: 8px;
+  }
+  .room-tabs button {
+    font-size: 0.95em;
+    padding: 6px 9px;
+  }
+  .room-choices {
+    gap: 6px;
+  }
+  .room-choices button {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 10px 4px;
+    font-size: 0.92em;
+    gap: 6px;
+  }
+  .room-picker {
+    width: 100%;
+    gap: 6px;
+  }
+  .room-picker select {
+    flex: 1;
+    min-width: 0;
+  }
+  .room-card {
+    padding: 12px;
+    gap: 12px;
+  }
+  .room-options {
+    gap: 6px;
+  }
+  .room-options label {
+    font-size: 0.85em;
+    min-width: 76px;
+  }
+  .room-row {
+    gap: 8px;
+  }
+  .room-variable {
+    flex: 1 1 100%;
+  }
+  .room-vars .primary {
+    width: 100%;
+  }
+  .room-options input,
+  .room-options select,
+  .room-variable input {
+    font-size: 16px;
+  }
+  .room-plot .atlas-plot {
+    min-height: 0;
+  }
+}
+.room-picker-row .room-picker {
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.room-picker-row .room-picker select {
+  min-width: 0;
+}
+.room-card .room-table td:first-child,
+.room-card .room-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.room-card .room-table thead th:first-child {
+  z-index: 2;
+}
+.room-card .room-table td {
+  scroll-margin-inline-start: 36px;
+}
+.room-table input:focus {
+  position: relative;
+  z-index: 1;
+}
+@media (pointer: coarse) {
+  .room-card .room-cell button {
+    min-width: 40px;
+  }
+  .room-table input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+}

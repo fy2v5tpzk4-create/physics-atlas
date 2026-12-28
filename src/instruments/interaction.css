@@ -1,0 +1,43 @@
+/* Keep the diagram itself scrollable. Only a handle or an occupied slot
+   captures a drag. Descendants include the SVG paths hit by WebKit. */
+.apparatus svg .atlas-grip,
+.apparatus svg .atlas-grip * {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.apparatus svg .atlas-grip {
+  cursor: grab;
+}
+.apparatus svg .atlas-grip[data-held] {
+  cursor: grabbing;
+  outline: 2px solid var(--accent);
+}
+.apparatus svg .atlas-slot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.atlas-grip-tip {
+  position: fixed;
+  z-index: 101;
+  transform: translateX(-50%);
+  background: #102844;
+  color: #fff;
+  border: 1px solid #7599b8;
+  border-radius: 10px;
+  padding: 7px 11px;
+  max-width: min(250px, 94vw);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  box-shadow: 0 4px 10px #112c4926;
+}
+.atlas-grip-tip strong {
+  color: #a1f2db;
+}
+.atlas-grip-tip span {
+  display: block;
+  color: #ffdb89;
+}

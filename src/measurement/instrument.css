@@ -1,0 +1,66 @@
+.probe {
+  font-size: 0.89rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+.probe summary {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 44px;
+}
+.probe p {
+  margin: 0.6em 0;
+}
+.probe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+.probe-grid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted);
+  gap: 6px;
+  min-width: 0;
+}
+.probe-grid :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: max(16px, 1rem);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.probe button {
+  min-height: 44px;
+}
+.probe-actions,
+.probe-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.probe-live {
+  padding: 10px 14px;
+  background: var(--soft);
+  border-radius: 10px;
+  gap: 5px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.probe-live b {
+  color: var(--accent);
+}
+@media print {
+  .probe form,
+  .probe button,
+  .probe-live {
+    display: none;
+  }
+}

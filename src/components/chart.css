@@ -1,0 +1,104 @@
+.atlas-chart {
+  min-width: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.atlas-chart .chart-tools,
+.atlas-chart .chart-info,
+.atlas-chart .chart-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.atlas-chart label,
+.atlas-chart .chart-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.atlas-chart .chart-tools label {
+  flex: 1 1 130px;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+.atlas-chart .chart-tools select {
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+}
+.atlas-chart .chart-buttons {
+  flex-wrap: wrap;
+}
+.atlas-chart .chart-buttons button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-width: 35px;
+  min-height: 35px;
+}
+.atlas-chart .atlas-plot {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  margin: 4px 0;
+}
+.atlas-chart .atlas-plot:active {
+  cursor: grabbing;
+}
+.atlas-chart .chart-info {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.745rem;
+  gap: 5px;
+}
+.atlas-chart details {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.atlas-chart summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+}
+.atlas-chart details[open] summary,
+.atlas-chart .chart-stat {
+  margin-bottom: 12px;
+}
+.atlas-chart .chart-stat {
+  margin-top: 10px;
+}
+.atlas-chart .chart-stat b {
+  margin-left: 4px;
+}
+.atlas-chart input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+@media (pointer: coarse) {
+  .atlas-chart .chart-buttons button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+.series-key {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+  overflow-wrap: anywhere;
+}
+.series-key b {
+  font-size: 1rem;
+  margin-right: 5px;
+}
+.chart-position span {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,36 @@
+Physics Atlas 1.1.0-rc.1 · Explore Physics. Experiment Freely.
+
+启动包随附文档放在 docs 文件夹内。操作指南见 docs/guide.md，发布限制见 docs/release.md。
+Companion guides are in the docs directory. See docs/teaching.md and docs/release.md.
+
+维护候选版。请保留原目录，使用独立端口。浏览器打开 http://127.0.0.1:4194/#classroom ，详见 docs/classroom.md。
+Release candidate. Use the separate port below, then choose Classroom. Student worksheets and teacher answer sheets are separate. Only share student files.
+不同端口不会自动显示旧存档。如需跨地址迁移，请使用旧实验台导出 JSON，在新地址导入。课堂表 CSV 是分析导出文件。
+Different ports have separate storage. Use portable lab JSON to move old experiments between origins.
+
+content.md 包含完整实验清单、手算示例和模型假设。
+See content.md for all investigations, model assumptions and worked checks.
+
+解压到独立目录，在 index.html 所在目录中打开终端。需要 Python 3。
+Extract the complete ZIP. Open a terminal in the directory containing index.html. Requires Python 3.
+
+Windows
+  py -3 -m http.server 4194 --bind 127.0.0.1
+
+macOS / Linux
+  python3 -m http.server 4194 --bind 127.0.0.1
+
+浏览器打开 http://127.0.0.1:4194/ 进入实验室。不能双击 HTML 启动。
+第一次运行无需访问互联网。保持本地服务器运行，看到离线就绪后可断网重载。存档位于同一浏览器和地址下。
+iPad 需先经可信 HTTPS 站点完整缓存。在窄屏看不到状态时，在设置中查看缓存状态。
+虚拟实验用于辅助实物教学。请勿直接将模拟参数用于实物实验。
+
+Visit http://127.0.0.1:4194/ in your browser. Do not open index.html via file://.
+Keep the local server running. Wait for Offline ready before testing cached startup. Settings also shows the cache status.
+For iPad, use a trusted HTTPS deployment to populate the cache. Saved data belongs to this origin and browser.
+Virtual experiments complement supervised lab work. Do not apply simulated settings directly to physical equipment.
+Third-party terms are in NOTICE.txt. Original code is MIT licensed. Keep LICENSE.txt and NOTICE.txt with the application.
+
+请先读 guide.md 与 activities.md。真机初筛和反馈表在 device-checklist.md，工作台清单在 inventory.md。
+文档中指向源代码、测试或项目根目录的链接，请在对应源码包中打开。
+See teaching.md and activities.md. Use the matching source archive for links to project files and tests.
