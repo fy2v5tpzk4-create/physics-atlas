@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import type { Field } from "../core/types";
 import "./field.css";
@@ -21,7 +21,9 @@ export function FieldInput({
     const timeout = setTimeout(() => reject(undefined), 7000);
     return () => clearTimeout(timeout);
   }, [rejected]);
-  useEffect(() => {
+  // Clear stale drafts during the commit. A passive effect can erase a new
+  // edit made between the field appearing and that effect running.
+  useLayoutEffect(() => {
     reject(undefined);
     edit(undefined);
   }, [value]);

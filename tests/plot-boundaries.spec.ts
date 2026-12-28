@@ -48,3 +48,33 @@ test("B01 seventh resistance falls back to scatter in the plot and report", asyn
   expect(html).toContain("7 个有效数据对");
   expect(html).toContain("data:image/png;base64,");
 });
+
+test("D04 keeps the first input when the field mounts before passive effects", async ({
+  page,
+}) => {
+  // Inject an input at the first observable DOM commit, before the browser
+  // can paint. The native setter represents a browser edit to a React field.
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const field = document.querySelector<HTMLInputElement>(
+        '[data-field="object"] input[type=number]',
+      );
+      if (!field) return;
+      observer.disconnect();
+      field.focus();
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!;
+      setter.call(field, "0.1");
+      field.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("/#lens");
+  await expect(page.locator(".ready")).toHaveCount(1, { timeout: 12000 });
+  const field = page.locator('[data-field="object"] input[type=number]');
+  await expect(field).toHaveValue("0.1");
+  await field.press("Enter");
+  await expect(page.locator('[data-reading="image"]')).toHaveText("—");
+});
